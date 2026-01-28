@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neighbour Guide Karachi | Smart Community Forum</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #0f4c75;
+            /* Deep Ocean Blue */
+            --primary-dark: #052c45;
+            --primary-light: #3282b8;
+            /* Medium Blue */
+            --accent: #ffa000;
+            /* Warm Amber */
+            --accent-glow: rgba(255, 160, 0, 0.4);
+            --bg-body: #f3f6f9;
+            /* Light Gray-Blue */
+            --bg-glass: rgba(255, 255, 255, 0.85);
+            --text-main: #1b262c;
+            --text-muted: #6c757d;
+            --border-light: rgba(255, 255, 255, 0.5);
+            --radius-lg: 16px;
+            --radius-sm: 8px;
+            --shadow-float: 0 10px 40px rgba(0, 0, 0, 0.08);
+            --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(at 10% 10%, rgba(50, 130, 184, 0.1) 0px, transparent 50%),
+                radial-gradient(at 90% 90%, rgba(255, 160, 0, 0.05) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.2s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- Animations --- */
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                box-shadow: 0 0 0 0 var(--accent-glow);
+            }
+
+            70% {
+                box-shadow: 0 0 0 15px rgba(255, 160, 0, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 160, 0, 0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes ticker {
+            0% {
+                transform: translateX(100%);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        .animate-up {
+            animation: slideInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+        }
+
+        .delay-1 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.3s;
+        }
+
+        /* --- Utilities --- */
+        .glass-panel {
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-card);
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            gap: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, #1565c0 100%);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(15, 76, 117, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(15, 76, 117, 0.4);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, #ffa000 0%, #ff6f00 100%);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(255, 160, 0, 0.3);
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 160, 0, 0.4);
+        }
+
+        .badge {
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- Header --- */
+        .main-header {
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            margin: 0 20px;
+            border-radius: 100px;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 30px;
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transform: rotate(-10deg);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 10px 40px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .nav-item {
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .nav-item:hover::after,
+        .nav-item.active::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            padding: 120px 0 100px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-blobs {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            background: radial-gradient(circle, rgba(50, 130, 184, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .blob-1 {
+            width: 500px;
+            height: 500px;
+            top: -10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 600px;
+            height: 600px;
+            bottom: -20%;
+            right: -10%;
+            background: radial-gradient(circle, rgba(255, 160, 0, 0.08) 0%, transparent 70%);
+            animation-delay: 2s;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 24px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .hero-badge-dot {
+            width: 8px;
+            height: 8px;
+            background: #4caf50;
+            border-radius: 50%;
+            animation: pulse-glow 2s infinite;
+        }
+
+        .hero-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-light) 60%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        .search-container {
+            max-width: 750px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-main {
+            display: flex;
+            background: white;
+            padding: 8px;
+            border-radius: 100px;
+            box-shadow: var(--shadow-float);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .search-main:focus-within {
+            transform: scale(1.02);
+            border-color: var(--primary-light);
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 0 24px;
+            font-size: 1.1rem;
+            font-family: 'Inter', sans-serif;
+            border-right: 1px solid #eee;
+        }
+
+        .search-select {
+            border: none;
+            outline: none;
+            padding: 0 20px;
+            color: var(--text-muted);
+            font-weight: 500;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        /* --- Alert Ticker --- */
+        .live-ticker-wrap {
+            background: linear-gradient(90deg, #c62828 0%, #b71c1c 100%);
+            color: white;
+            padding: 10px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            z-index: 50;
+        }
+
+        .ticker-content {
+            display: inline-block;
+            animation: ticker 25s linear infinite;
+        }
+
+        .ticker-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-right: 50px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        /* --- Content Sections --- */
+        .content-layout {
+            display: grid;
+            grid-template-columns: 2.2fr 1fr;
+            gap: 40px;
+            margin-top: 60px;
+            margin-bottom: 80px;
+        }
+
+        .card-glass {
+            background: white;
+            border-radius: var(--radius-lg);
+            border: 1px solid #f0f0f0;
+            box-shadow: var(--shadow-card);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-glass::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card-glass:hover {
+            transform: translateY(-8px) rotateX(2deg);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-glass:hover::before {
+            opacity: 1;
+        }
+
+        /* Categories */
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .cat-card {
+            text-align: center;
+            padding: 30px 20px;
+            cursor: pointer;
+        }
+
+        .cat-icon-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--bg-body);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 16px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .cat-card:hover .cat-icon-circle {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Forum */
+        .forum-item {
+            display: flex;
+            gap: 20px;
+            padding: 24px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .forum-item:last-child {
+            border-bottom: none;
+        }
+
+        .vote-control {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 60px;
+            gap: 4px;
+        }
+
+        .vote-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+
+        .vote-btn:hover {
+            background: #f0f0f0;
+            color: var(--primary);
+        }
+
+        .vote-score {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        .post-main {
+            flex: 1;
+        }
+
+        .user-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* Sidebar Styles */
+        .widget-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .widget-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .trend-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dashed #eee;
+        }
+
+        /* --- Footer --- */
+        .main-footer {
+            background: #111827;
+            color: #9ca3af;
+            padding: 80px 0 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-deco {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(15, 76, 117, 0.2) 0%, transparent 70%);
+            top: -100px;
+            right: -50px;
+            border-radius: 50%;
+        }
+
+        @media (max-width: 900px) {
+            .content-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .cat-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Live Ticker -->
+    <div class="live-ticker-wrap">
+        <div class="ticker-content">
+            <span class="ticker-item"><i class="fa-solid fa-triangle-exclamation"></i> <strong>TRAFFIC ALERT:</strong>
+                Massive Jam at Shahrah-e-Faisal near Baluch Colony. Avoid area.</span>
+            <span class="ticker-item"><i class="fa-solid fa-droplet"></i> <strong>WATER SUPPLY:</strong> Line repair
+                scheduled for Gulshan Block 13-D tomorrow.</span>
+            <span class="ticker-item"><i class="fa-solid fa-cloud-rain"></i> <strong>WEATHER:</strong> Light drizzle
+                expected in Clifton/DHA this evening.</span>
+            <span class="ticker-item"><i class="fa-solid fa-calendar-check"></i> <strong>EVENT:</strong> Food Festival
+                at Frere Hall this weekend.</span>
+        </div>
+    </div>
+
+    <!-- Background Elements -->
+    <div class="hero-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header glass-panel animate-up">
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-location-arrow"></i></div>
+                Neighbour Guide
+            </a>
+            <nav class="nav-links">
+                <a href="#" class="nav-item active">Explorer</a>
+                <a href="#" class="nav-item">Bus Routes</a>
+                <a href="#" class="nav-item">Hospitals</a>
+                <a href="#" class="nav-item">Discussions</a>
+            </nav>
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <button class="btn btn-primary">Login / Sign Up</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero-section container">
+        <div class="hero-badge animate-up delay-1">
+            <span class="hero-badge-dot"></span>
+            Live Community Updates
+        </div>
+
+        <h1 class="hero-title animate-up delay-2">
+            Karachi's Smart<br>
+            Neighbourhood Guide
+        </h1>
+
+        <p class="hero-subtitle animate-up delay-2">
+            Ask real people for routes, find hidden food gems, and get help in emergencies.
+            The only hyperlocal forum for Karachi.
+        </p>
+
+        <div class="search-container animate-up delay-3">
+            <div class="search-main">
+                <select class="search-select">
+                    <option>All Areas</option>
+                    <option>Gulshan</option>
+                    <option>DHA</option>
+                    <option>Nazimabad</option>
+                </select>
+                <input type="text" class="search-input" placeholder="What are you looking for? (e.g. 'Bus W-11 route')">
+                <button class="btn btn-accent"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+            </div>
+
+            <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                <span style="font-size: 0.85rem; color: var(--text-muted);">Trending:</span>
+                <span class="badge" style="background: white; border: 1px solid #ddd; cursor: pointer;">Red Bus
+                    Route</span>
+                <span class="badge"
+                    style="background: white; border: 1px solid #ddd; cursor: pointer;">Dermatologist</span>
+                <span class="badge" style="background: white; border: 1px solid #ddd; cursor: pointer;">Cheap
+                    Biryani</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container content-layout">
+        <main>
+            <!-- Categories -->
+            <div class="cat-grid animate-up delay-3">
+                <div class="card-glass cat-card">
+                    <div class="cat-icon-circle" style="color: #1565c0;"><i class="fa-solid fa-bus"></i></div>
+                    <h3>Transport</h3>
+                    <p style="font-size: 0.85rem; color: #666; margin-top: 5px;">Bus routes & fares</p>
+                </div>
+                <div class="card-glass cat-card">
+                    <div class="card-glass cat-card" style="box-shadow: none; border: none; padding: 0;">
+                        <!-- Nested fix for clarity, removing inner structure for simplicity in outer block -->
+                    </div>
+                    <div class="cat-icon-circle" style="color: #c62828;"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <h3>Health</h3>
+                    <p style="font-size: 0.85rem; color: #666; margin-top: 5px;">Clinics & Emergency</p>
+                </div>
+                <div class="card-glass cat-card">
+                    <div class="cat-icon-circle" style="color: #ef6c00;"><i class="fa-solid fa-utensils"></i></div>
+                    <h3>Food</h3>
+                    <p style="font-size: 0.85rem; color: #666; margin-top: 5px;">Reviews & Spots</p>
+                </div>
+                <div class="card-glass cat-card">
+                    <div class="cat-icon-circle" style="color: #2e7d32;"><i class="fa-solid fa-basket-shopping"></i>
+                    </div>
+                    <h3>Markets</h3>
+                    <p style="font-size: 0.85rem; color: #666; margin-top: 5px;">Prices & Deals</p>
+                </div>
+            </div>
+
+            <!-- Forum Filter Tabs -->
+            <div
+                style="display: flex; gap: 20px; margin-bottom: 24px; border-bottom: 1px solid #ddd; padding-bottom: 15px;">
+                <h3 style="margin-right: auto; font-family: 'Poppins', sans-serif;">Top Discussions</h3>
+                <a href="#"
+                    style="font-weight: 600; color: var(--primary); border-bottom: 2px solid var(--primary);">Hot</a>
+                <a href="#" style="font-weight: 500; color: var(--text-muted);">New</a>
+                <a href="#" style="font-weight: 500; color: var(--text-muted);">Unanswered</a>
+            </div>
+
+            <!-- Posts List -->
+            <div class="card-glass animate-up">
+                <!-- Post 1 -->
+                <div class="forum-item">
+                    <div class="vote-control">
+                        <button class="vote-btn"><i class="fa-solid fa-caret-up"></i></button>
+                        <span class="vote-score">85</span>
+                        <button class="vote-btn"><i class="fa-solid fa-caret-down"></i></button>
+                    </div>
+                    <div class="post-main">
+                        <div
+                            style="font-size: 0.8rem; color: #888; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+                            <img src="https://ui-avatars.com/api/?name=Ahmed+Raza&background=0D8ABC&color=fff"
+                                class="user-avatar" alt="User">
+                            <span>Ahmed Raza asked in <strong>Transport</strong></span>
+                            <span style="width: 4px; height: 4px; background: #ccc; border-radius: 50%;"></span>
+                            <span>2 hours ago</span>
+                        </div>
+                        <h3 style="font-size: 1.1rem; margin-bottom: 8px;">
+                            <a href="#" style="color: var(--text-main);">Best way to travel from North Karachi to
+                                Clifton daily for office?</a>
+                        </h3>
+                        <p style="font-size: 0.95rem; color: #555; margin-bottom: 15px;">
+                            I got a job near Teen Talwar but I live near Power House. Careem is too expensive (around
+                            1200 daily). Is there any direct coach or AC bus service?
+                        </p>
+                        <div style="display: flex; gap: 15px; font-size: 0.85rem; color: #666;">
+                            <span class="badge"
+                                style="background: #e3f2fd; color: #1565c0; padding: 4px 10px;">Commute</span>
+                            <span><i class="fa-regular fa-comment-dots"></i> 24 Answers</span>
+                            <span><i class="fa-solid fa-share-nodes"></i> Share</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post 2 -->
+                <div class="forum-item">
+                    <div class="vote-control">
+                        <button class="vote-btn"><i class="fa-solid fa-caret-up"></i></button>
+                        <span class="vote-score">124</span>
+                        <button class="vote-btn"><i class="fa-solid fa-caret-down"></i></button>
+                    </div>
+                    <div class="post-main">
+                        <div
+                            style="font-size: 0.8rem; color: #888; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+                            <img src="https://ui-avatars.com/api/?name=Sara+K&background=ff6b6b&color=fff"
+                                class="user-avatar" alt="User">
+                            <span>Sara K. asked in <strong>Food</strong></span>
+                        </div>
+                        <h3 style="font-size: 1.1rem; margin-bottom: 8px;">
+                            <a href="#" style="color: var(--text-main);">Finding authentic Bun Kabab near Tariq
+                                Road?</a>
+                        </h3>
+                        <p style="font-size: 0.95rem; color: #555; margin-bottom: 15px;">
+                            Most places serve burger patties now. I want that old school proper daal and anda bun kabab.
+                            Recommendations?
+                        </p>
+                        <div style="display: flex; gap: 15px; font-size: 0.85rem; color: #666;">
+                            <span class="badge" style="background: #fff3e0; color: #ef6c00; padding: 4px 10px;">Street
+                                Food</span>
+                            <span><i class="fa-regular fa-comment-dots"></i> 42 Answers</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-outline"
+                style="width: 100%; border: 2px solid #ddd; margin-top: 20px; background: white;">Load More
+                Questions</button>
+        </main>
+
+        <aside>
+            <!-- Weather / Time Widget -->
+            <div class="widget-card"
+                style="background: linear-gradient(135deg, #1e88e5 0%, #1565c0 100%); color: white;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div>
+                        <h2 style="font-size: 2.5rem; font-weight: 700;">32°C</h2>
+                        <p>Partly Cloudy</p>
+                        <p style="opacity: 0.8; font-size: 0.9rem; margin-top: 5px;"><i
+                                class="fa-solid fa-location-dot"></i> Karachi, PK</p>
+                    </div>
+                    <i class="fa-solid fa-cloud-sun" style="font-size: 3rem; opacity: 0.8;"></i>
+                </div>
+            </div>
+
+            <!-- Trending Topics -->
+            <div class="widget-card">
+                <h3 class="widget-title"><i class="fa-solid fa-fire" style="color: #ff6f00;"></i> Top Trending</h3>
+                <div class="trend-item">
+                    <div>
+                        <div style="font-weight: 600;">#PslFinalTicket</div>
+                        <div style="font-size: 0.8rem; color: #888;">2.4k discussions</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="font-size: 0.8rem; color: #ddd;"></i>
+                </div>
+                <div class="trend-item">
+                    <div>
+                        <div style="font-weight: 600;">#GreenLineBus</div>
+                        <div style="font-size: 0.8rem; color: #888;">1.1k discussions</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="font-size: 0.8rem; color: #ddd;"></i>
+                </div>
+                <div class="trend-item">
+                    <div>
+                        <div style="font-weight: 600;">#Seaview</div>
+                        <div style="font-size: 0.8rem; color: #888;">850 discussions</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right" style="font-size: 0.8rem; color: #ddd;"></i>
+                </div>
+            </div>
+
+            <!-- Join CTA -->
+            <div class="widget-card"
+                style="text-align: center; border: 2px dashed var(--primary); background: transparent;">
+                <div
+                    style="width: 50px; height: 50px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; box-shadow: var(--shadow-card);">
+                    <i class="fa-solid fa-user-plus" style="color: var(--primary);"></i>
+                </div>
+                <h3>Be a Local Hero</h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 15px;">
+                    Join 50,000+ Karachiites helping each other daily.
+                </p>
+                <button class="btn btn-primary" style="width: 100%;">Create Account</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-deco"></div>
+        <div class="container" style="position: relative; z-index: 2;">
+            <div style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between;">
+                <div style="max-width: 300px;">
+                    <h2 style="color: white; font-family: 'Poppins', sans-serif;">Neighbour Guide</h2>
+                    <p style="margin-top: 15px; font-size: 0.9rem;">
+                        A community-driven platform for the city of lights. Connecting neighbours, solving daily
+                        problems.
+                    </p>
+                    <div style="display: flex; gap: 15px; margin-top: 20px;">
+                        <a href="#"><i class="fa-brands fa-facebook" style="color: white; font-size: 1.2rem;"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter" style="color: white; font-size: 1.2rem;"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram" style="color: white; font-size: 1.2rem;"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="color: white; margin-bottom: 20px;">Quick Links</h4>
+                    <ul style="font-size: 0.9rem; display: flex; flex-direction: column; gap: 10px;">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Bus Routes Map</a></li>
+                        <li><a href="#">Emergency Contacts</a></li>
+                        <li><a href="#">Advertise</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div
+                style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 50px; padding-top: 20px; text-align: center; font-size: 0.85rem;">
+                &copy; 2024 Neighbour Guide Karachi. Made with <i class="fa-solid fa-heart" style="color: #c62828;"></i>
+                in Karachi.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple Interaction: Toggle Like Button
+        document.querySelectorAll('.vote-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const icon = this.querySelector('i');
+                if (this.style.color === 'rgb(15, 76, 117)') {
+                    this.style.color = '#6c757d';
+                    this.style.background = 'transparent';
+                } else {
+                    this.style.color = '#0f4c75';
+                    this.style.background = '#e3f2fd';
+                }
+            });
+        });
+
+        // Search Focus Animation
+        const searchInput = document.querySelector('.search-input');
+        const searchContainer = document.querySelector('.search-main');
+
+        searchInput.addEventListener('focus', () => {
+            searchContainer.style.boxShadow = '0 15px 40px rgba(15, 76, 117, 0.15)';
+        });
+
+        searchInput.addEventListener('blur', () => {
+            searchContainer.style.boxShadow = '0 10px 40px rgba(0,0,0,0.08)';
+        });
+    </script>
+</body>
+
+</html>
